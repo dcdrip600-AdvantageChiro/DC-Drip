@@ -212,6 +212,20 @@ export function Home() {
 
       <main>
         <HomeView />
+        
+<section id="weight-loss" className="w-full bg-white">
+  <a
+    href="https://purewellness.dc-drip.com/weight-loss"
+    aria-label="Explore the new Weight Loss Membership"
+    className="block w-full transition-opacity duration-300 hover:opacity-95"
+  >
+    <img
+      src="/PureWellness%20Weight%20Loss%20Membership.png"
+      alt="PureWellness X DC Drip - New Weight Loss Membership"
+      className="block h-auto w-full"
+    />
+  </a>
+</section>
         <AboutView />
         <ServicesView />
         <MembershipView />
