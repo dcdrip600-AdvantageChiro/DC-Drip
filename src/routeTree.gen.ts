@@ -14,6 +14,8 @@ import { Route as AdminHtmlRouteImport } from './routes/admin.html'
 import { Route as AppRouteImport } from './routes/app'
 import { Route as StatsRouteImport } from './routes/stats'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as BlogIndexRouteImport } from './routes/blog/index'
+import { Route as BlogSlugRouteImport } from './routes/blog/$slug'
 
 const AdminHtmlNestedRoute = AdminHtmlNestedRouteImport.update({
   id: '/admin/html',
@@ -40,6 +42,16 @@ const IndexRoute = IndexRouteImport.update({
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const BlogIndexRoute = BlogIndexRouteImport.update({
+  id: '/blog/',
+  path: '/blog/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const BlogSlugRoute = BlogSlugRouteImport.update({
+  id: '/blog/$slug',
+  path: '/blog/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -47,6 +59,8 @@ export interface FileRoutesByFullPath {
   '/admin.html': typeof AdminHtmlRoute
   '/app': typeof AppRoute
   '/stats': typeof StatsRoute
+  '/blog/$slug': typeof BlogSlugRoute
+  '/blog/': typeof BlogIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -54,6 +68,8 @@ export interface FileRoutesByTo {
   '/admin.html': typeof AdminHtmlRoute
   '/app': typeof AppRoute
   '/stats': typeof StatsRoute
+  '/blog/$slug': typeof BlogSlugRoute
+  '/blog': typeof BlogIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -62,13 +78,37 @@ export interface FileRoutesById {
   '/admin.html': typeof AdminHtmlRoute
   '/app': typeof AppRoute
   '/stats': typeof StatsRoute
+  '/blog/$slug': typeof BlogSlugRoute
+  '/blog/': typeof BlogIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/admin/html' | '/admin.html' | '/app' | '/stats'
+  fullPaths:
+    | '/'
+    | '/admin/html'
+    | '/admin.html'
+    | '/app'
+    | '/stats'
+    | '/blog/$slug'
+    | '/blog/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/admin/html' | '/admin.html' | '/app' | '/stats'
-  id: '__root__' | '/' | '/admin/html' | '/admin.html' | '/app' | '/stats'
+  to:
+    | '/'
+    | '/admin/html'
+    | '/admin.html'
+    | '/app'
+    | '/stats'
+    | '/blog/$slug'
+    | '/blog'
+  id:
+    | '__root__'
+    | '/'
+    | '/admin/html'
+    | '/admin.html'
+    | '/app'
+    | '/stats'
+    | '/blog/$slug'
+    | '/blog/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -77,10 +117,26 @@ export interface RootRouteChildren {
   AdminHtmlRoute: typeof AdminHtmlRoute
   AppRoute: typeof AppRoute
   StatsRoute: typeof StatsRoute
+  BlogSlugRoute: typeof BlogSlugRoute
+  BlogIndexRoute: typeof BlogIndexRoute
 }
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
+    '/blog/': {
+      id: '/blog/'
+      path: '/blog'
+      fullPath: '/blog/'
+      preLoaderRoute: typeof BlogIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/blog/$slug': {
+      id: '/blog/$slug'
+      path: '/blog/$slug'
+      fullPath: '/blog/$slug'
+      preLoaderRoute: typeof BlogSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/admin/html': {
       id: '/admin/html'
       path: '/admin/html'
@@ -125,6 +181,8 @@ const rootRouteChildren: RootRouteChildren = {
   AdminHtmlRoute: AdminHtmlRoute,
   AppRoute: AppRoute,
   StatsRoute: StatsRoute,
+  BlogSlugRoute: BlogSlugRoute,
+  BlogIndexRoute: BlogIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

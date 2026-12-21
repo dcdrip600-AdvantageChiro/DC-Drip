@@ -1,5 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { recordSocialClick } from "@/lib/social-clicks";
+import { SiteHeader, bookUrl } from "@/components/site-header";
 import clientGlow from "@/assets/client-glow.jpg";
 import dripDetail from "@/assets/drip-detail.jpg";
 import heroIv from "@/assets/hero-iv.jpg";
@@ -26,9 +27,6 @@ export const Route = createFileRoute("/")({
   component: Home,
 });
 
-type View = "home" | "about" | "services" | "membership" | "stories" | "contact";
-
-const bookUrl = "https://dc-drip.janeapp.com/";
 const phone = "+12028435420";
 const whatsappUrl =
   "https://wa.me/12028435420?text=Hi%20DC%20Drip%2C%20I%27d%20like%20to%20book%20an%20IV%20session.";
@@ -102,15 +100,6 @@ const galleryPhotos = [
   },
 ];
 
-const navItems: Array<[View, string]> = [
-  ["home", "Home"],
-  ["about", "About"],
-  ["services", "Services"],
-  ["membership", "Membership"],
-  ["stories", "Client Stories"],
-  ["contact", "Contact Us"],
-];
-
 const services = [
   ["Immune Boost", "Defense", "High-dose vitamin C, zinc and B-complex to fortify your body before stress hits."],
   ["Brain Boost", "Focus", "NAD+ and amino blends that sharpen clarity, memory and mental stamina."],
@@ -170,45 +159,7 @@ function trackEvent(category: string, label: string, url?: string) {
 export function Home() {
   return (
     <div className="min-h-screen bg-white text-foreground">
-      <header className="sticky top-0 z-50 border-b border-border bg-white/92 backdrop-blur-xl">
-        <nav className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3 sm:px-6">
-          <a href="#top" className="flex items-center gap-3">
-            <img src={dcDripLogo} alt="DC Drip" className="h-14 w-48 object-contain object-left" />
-          </a>
-
-          <div className="hidden items-center gap-2 md:flex">
-            {navItems.map(([key, label]) => (
-              <a
-                key={key}
-                href={key === "home" ? "#top" : `#${key}`}
-                className="rounded-full px-4 py-2 text-sm font-bold text-muted-foreground transition hover:bg-secondary hover:text-deep"
-              >
-                {label}
-              </a>
-            ))}
-          </div>
-
-          <a
-            href={bookUrl}
-            onClick={() => trackEvent("cta", "header_book", bookUrl)}
-            className="rounded-full bg-coral px-4 py-2.5 text-sm font-black text-white shadow-gold"
-          >
-            Book
-          </a>
-        </nav>
-
-        <div className="flex gap-2 overflow-x-auto border-t border-border px-4 py-2 [scrollbar-width:none] md:hidden [&::-webkit-scrollbar]:hidden">
-          {navItems.map(([key, label]) => (
-            <a
-              key={key}
-              href={key === "home" ? "#top" : `#${key}`}
-              className="shrink-0 rounded-full bg-secondary px-4 py-2 text-sm font-bold text-deep"
-            >
-              {label}
-            </a>
-          ))}
-        </div>
-      </header>
+      <SiteHeader onHome onBookClick={() => trackEvent("cta", "header_book", bookUrl)} />
 
       <main>
         <HomeView />
