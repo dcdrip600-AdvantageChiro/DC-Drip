@@ -44,11 +44,11 @@ export function SiteHeader({
   return (
     <header className="sticky top-0 z-50 border-b border-border bg-white/92 backdrop-blur-xl">
       <nav className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3 sm:px-6">
-        <a href={onHome ? "#top" : "/"} className="flex items-center gap-3">
+        <a href={onHome ? "#top" : "/"} className="flex shrink-0 items-center gap-3">
           <img src={dcDripLogo} alt="DC Drip" className="h-14 w-48 object-contain object-left" />
         </a>
 
-        <div className="hidden items-center gap-1 md:flex lg:gap-2">
+        <div className="hidden items-center gap-1 lg:flex xl:gap-2">
           {navItems.map((item) => (
             <a
               key={item.key}
@@ -56,8 +56,8 @@ export function SiteHeader({
               aria-current={active === item.key ? "page" : undefined}
               className={
                 active === item.key
-                  ? "rounded-full bg-secondary px-3 py-2 text-sm font-bold text-deep lg:px-4"
-                  : "rounded-full px-3 py-2 text-sm font-bold text-muted-foreground transition hover:bg-secondary hover:text-deep lg:px-4"
+                  ? "whitespace-nowrap rounded-full bg-secondary px-3 py-2 text-sm font-bold text-deep xl:px-4"
+                  : "whitespace-nowrap rounded-full px-3 py-2 text-sm font-bold text-muted-foreground transition hover:bg-secondary hover:text-deep xl:px-4"
               }
             >
               {item.label}
@@ -74,7 +74,7 @@ export function SiteHeader({
         </a>
       </nav>
 
-      <div ref={mobileRow} className="relative flex gap-2 overflow-x-auto border-t border-border px-4 py-2 [scrollbar-width:none] md:hidden [&::-webkit-scrollbar]:hidden">
+      <div ref={mobileRow} className="relative flex gap-2 overflow-x-auto border-t border-border px-4 py-2 [scrollbar-width:none] lg:hidden [&::-webkit-scrollbar]:hidden">
         {navItems.map((item) => (
           <a
             key={item.key}
