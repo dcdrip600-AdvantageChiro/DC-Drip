@@ -16,7 +16,7 @@ function getNavItems(onHome: boolean): NavItem[] {
     { key: "services", label: "Services", href: section("services") },
     { key: "membership", label: "Membership", href: section("membership") },
     { key: "stories", label: "Client Stories", href: section("stories") },
-    { key: "blog", label: "Blog", href: "/blog" },
+    { key: "blog", label: "Blog", href: "https://blog.dc-drip.com" },
     { key: "contact", label: "Contact Us", href: section("contact") },
   ];
 }

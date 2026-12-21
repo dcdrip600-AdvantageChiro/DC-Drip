@@ -2,7 +2,11 @@
   "hosting": {
     "site": "dc-drip",
     "public": "dist",
-    "ignore": ["firebase.json", "**/.*", "**/node_modules/**"],
+    "ignore": [
+      "firebase.json",
+      "**/.*",
+      "**/node_modules/**"
+    ],
     "cleanUrls": true,
     "rewrites": [
       {
@@ -14,8 +18,23 @@
       {
         "source": "**",
         "headers": [
-          { "key": "Cache-Control", "value": "no-store, max-age=0" }
+          {
+            "key": "Cache-Control",
+            "value": "no-store, max-age=0"
+          }
         ]
+      }
+    ],
+    "redirects": [
+      {
+        "source": "/blog",
+        "destination": "https://blog.dc-drip.com",
+        "type": 301
+      },
+      {
+        "source": "/blog/**",
+        "destination": "https://blog.dc-drip.com",
+        "type": 301
       }
     ]
   },
