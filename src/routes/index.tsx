@@ -27,7 +27,7 @@ export const Route = createFileRoute("/")({
   component: Home,
 });
 
-const phone = "+12028435420";
+const phone = "+12405121330";
 const whatsappUrl =
   "https://wa.me/12028435420?text=Hi%20DC%20Drip%2C%20I%27d%20like%20to%20book%20an%20IV%20session.";
 const heroBackgroundImage = "/media/client-moments/female-student-medicine-wearing-medical-mask.jpg";
@@ -104,12 +104,28 @@ const services = [
   ["Immune Boost", "Defense", "High-dose vitamin C, zinc and B-complex to fortify your body before stress hits."],
   ["Brain Boost", "Focus", "NAD+ and amino blends that sharpen clarity, memory and mental stamina."],
   ["Longevity", "Anti-Age", "Cellular regeneration with glutathione, NAD+ and antioxidants for radiant aging."],
-  ["Hangover Rescue", "Recovery", "Rapid rehydration with anti-nausea, B12 and electrolytes."],
-  ["The Athlete", "Performance", "Amino acids and electrolytes for endurance, repair and faster recovery."],
+  ["Hangover Rescue", "Recovery", "Fluids, B12 and electrolytes for hydration, with anti-nausea when your nurse says it's right for you."],
+  ["The Athlete", "Performance", "Amino acids, minerals and fluids for active people and training days."],
   ["Stress & Sleep", "Calm", "Magnesium, taurine and B-vitamins to dissolve tension and restore deep sleep."],
   ["Gut Health", "Reset", "Glutamine, vitamins and minerals that rebuild your microbiome from the inside."],
   ["Detox", "Cleanse", "Glutathione push to clear oxidative stress and brighten skin from within."],
   ["Mama Glow", "Pre & Post", "Pregnancy-safe hydration and nutrients curated for energy and radiant skin."],
+];
+
+// Each treatment has its own static page in /public (e.g. public/hangover-iv-dc.html).
+const treatmentPages = [
+  ["Capitol Hill Special (Myers' Cocktail)", "$185", "/myers-cocktail-dc"],
+  ["Hangover Relief", "$235", "/hangover-iv-dc"],
+  ["NAD+ IV", "$499", "/nad-iv-therapy-dc"],
+  ["Hydration Classic", "$149", "/iv-hydration-dc"],
+  ["Athlete Recovery", "$235", "/athlete-recovery-iv-dc"],
+  ["Glow", "$235", "/glow-iv-dc"],
+  ["Immune Defense", "$235", "/immune-defense-iv-dc"],
+  ["Wellness shots", "From $30", "/vitamin-shots-dc"],
+  ["B12 shot", "$30", "/b12-shot-dc"],
+  ["Biotin shot", "$30", "/biotin-shot-dc"],
+  ["NAD+ shot", "$99", "/nad-shot-dc"],
+  ["3-month programs", "From $1,495", "/wellness-programs-dc"],
 ];
 
 const stats = [
@@ -343,6 +359,20 @@ function ServicesView() {
             </article>
           ))}
         </div>
+
+        <h3 className="mt-12 font-display text-3xl font-light text-deep">Treatments and prices</h3>
+        <div className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+          {treatmentPages.map(([name, price, href]) => (
+            <a
+              key={href}
+              href={href}
+              className="flex items-center justify-between gap-4 rounded-lg border border-border bg-white p-5 font-bold text-deep shadow-sm transition hover:border-aqua hover:shadow-glow"
+            >
+              <span>{name}</span>
+              <span className="shrink-0 text-coral">{price}</span>
+            </a>
+          ))}
+        </div>
       </div>
     </section>
   );
@@ -465,15 +495,15 @@ function ContactView() {
               WhatsApp concierge
             </a>
             <a href={`tel:${phone}`} onClick={() => trackEvent("floating", "call", `tel:${phone}`)} className="rounded-2xl border border-aqua/20 bg-secondary p-5 font-black text-coral">
-              Call (202) 843-5420
+              Call (240) 512-1330
             </a>
           </div>
           <div className="mt-6 rounded-2xl border border-border bg-white p-5 text-sm leading-7 text-muted-foreground">
             <strong className="text-deep">Visit:</strong> 600 Pennsylvania Ave SE,
             Suite 490, Washington, DC 20003
             <br />
-            <strong className="text-deep">Hours:</strong> Mon-Sat 9 AM-7 PM,
-            Sunday 10 AM-4 PM
+            <strong className="text-deep">Hours:</strong> Mon, Wed, Fri 1-6 PM;
+            Tue, Thu, Sat 10 AM-2 PM; Sun 9 AM-1 PM
           </div>
         </div>
       </div>
