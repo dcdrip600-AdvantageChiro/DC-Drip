@@ -28,7 +28,8 @@ firebase deploy --project dc-drip
 
 `firebase.json` is already set up to:
 - Serve static files (JS/CSS/images/`/videos/*`) from `dist`
-- Rewrite every route to `/index.html`
+- Serve the homepage from `home/index.html` (its images and video are in `public/home/`)
+- Rewrite every other route to `/shell.html` (the React app: admin, stats, 404)
 - Deploy to the `dc-drip` Firebase Hosting site
 
 ## Notes
