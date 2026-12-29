@@ -502,8 +502,8 @@ function ContactView() {
             <strong className="text-deep">Visit:</strong> 600 Pennsylvania Ave SE,
             Suite 490, Washington, DC 20003
             <br />
-            <strong className="text-deep">Hours:</strong> Mon, Wed, Fri 1-6 PM;
-            Tue, Thu, Sat 10 AM-2 PM; Sun 9 AM-1 PM
+            <strong className="text-deep">Hours:</strong> Mon-Sat 11 AM-5 PM,
+            Sunday 9 AM-5 PM
           </div>
         </div>
       </div>
